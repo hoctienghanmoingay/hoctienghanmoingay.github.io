@@ -501,7 +501,7 @@ function textMode(){
       $('#tqr').innerHTML=`<div class="warn" style="background:light-dark(#e3f2e9,#1d3a2b)"><b>${T('Tìm thấy mã QR.')}</b> ${isUrl?`<a href="${esc(v)}" target="_blank" rel="noopener">${T('▶ Mở file nghe ↗')}</a><audio controls preload="none" src="${esc(v)}" style="width:100%;margin-top:8px"></audio><div class="hint" style="text-align:left;word-break:break-all">${esc(v)}</div>`:`${T('Nội dung:')} ${esc(v)}`}</div>`;
       const au=$('#tqr audio');if(au){const kill=()=>{au.remove();document.removeEventListener('securitypolicyviolation',cv2)};const cv2=e=>{if(e.violatedDirective&&e.violatedDirective.startsWith('media'))kill()};document.addEventListener('securitypolicyviolation',cv2);au.onerror=kill}}
   let cam=null;
-  const snap=()=>{$('#tstat').textContent=T('Đang mở camera của máy… chụp rõ mã QR rồi bấm OK.');$('#tsnap').click()};
+  const snap=()=>{$('#tstat').textContent=T('Chụp ảnh mã QR, hoặc chọn ảnh có mã QR trong thư viện.');$('#tsnap').click()};
   function camStop(){if(!cam)return;cam.on=false;cancelAnimationFrame(cam.raf);clearTimeout(cam.t);cam.stream&&cam.stream.getTracks().forEach(x=>x.stop());cam.box.remove();cam=null;$('#tcam')&&($('#tcam').textContent=T('📷 Quét mã QR'))}
   async function camStart(){
     if(cam){camStop();return}
@@ -605,7 +605,7 @@ Promise.all([getJ('data.json',window.__DATA),getJ('extra.json',window.__EXTRA).c
 }).catch(e=>{console.error(e);$('#stage').innerHTML=`<div class="empty">${T('Không tải được dữ liệu bài học. Hãy tải lại trang.')}</div>`});
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl++||!navigator.serviceWorker.controller)return;if(!sessionStorage.getItem('sw_rl')){sessionStorage.setItem('sw_rl','1');location.reload()}})});</script>
 <script src="fb/config.js"></script>
 <script src="fb/auth.js"></script>
 </body>
