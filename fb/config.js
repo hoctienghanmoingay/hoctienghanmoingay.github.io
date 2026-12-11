@@ -1,9 +1,9 @@
-// Dán cấu hình Firebase của bạn vào đây (Firebase Console → Project settings → Your apps → Web app → Config)
+// Cấu hình Firebase của dự án HocTiengHanMoiNgay
 window.FB_CONFIG={
-  apiKey:"",
-  authDomain:"",
-  projectId:"",
-  storageBucket:"",
-  messagingSenderId:"",
-  appId:""
+  apiKey:"AIzaSyAwRvdaLaoR7GSPn9MUGsBhLxNj10OGnDM",
+  authDomain:"hoctienghanmoingay.firebaseapp.com",
+  projectId:"hoctienghanmoingay",
+  storageBucket:"hoctienghanmoingay.firebasestorage.app",
+  messagingSenderId:"409174039217",
+  appId:"1:409174039217:web:637f9f84cb549de7166090"
 };
