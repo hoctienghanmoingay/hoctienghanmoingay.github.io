@@ -207,7 +207,7 @@ const store={get(k,d){try{const v=localStorage.getItem('kiip_'+k);return v==null
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- i18n ---------- */
 const LANGS=[['vi','Tiếng Việt','vi-VN',/^vi/i],['zh','中文','zh-CN',/^(zh|cmn)/i],['en','English','en-US',/^en/i],['th','ไทย','th-TH',/^th/i],['uz',"O'zbekcha",'uz-UZ',/^uz/i],['tl','Filipino','fil-PH',/^(fil|tl)/i],['ja','日本語','ja-JP',/^ja/i],['ne','नेपाली','ne-NP',/^ne/i],['id','Bahasa Indonesia','id-ID',/^(id|in)\b/i],['ru','Русский','ru-RU',/^ru/i],['mn','Монгол','mn-MN',/^mn/i]];
-let LANG=store.get('lang','vi');if(!LANGS.some(l=>l[0]===LANG))LANG='vi';let TR=null;
+let LANG=store.get('lang','en');if(!LANGS.some(l=>l[0]===LANG))LANG='en';let TR=null;
 const LI=()=>LANGS.find(l=>l[0]===LANG);
 const T=(s,...a)=>((TR&&TR.U[s])||s).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const tw=(k,v)=>TR?(TR.W[k+'|'+v]||v):v;
