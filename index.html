@@ -41,6 +41,7 @@ select{appearance:none;-webkit-appearance:none;min-height:44px;border-radius:12p
 .brand small{display:block;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .field{display:flex;flex-direction:column;gap:7px}
 .field>span{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.shp{position:fixed;inset:0;background:rgba(10,14,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:999}.shp>div{background:var(--card);color:inherit;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.2)}@media(min-width:600px){.shp{align-items:center}.shp>div{border-radius:20px}}.shp h3{margin:0 0 4px;font-size:17px}.shp .u{display:flex;gap:6px;margin:12px 0}.shp .u input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font-size:13px}.shp .u button,.shp .x{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600;cursor:pointer}.shp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}.shp .g a,.shp .g button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:4px}.shp .g i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:18px}.shp .x{width:100%}
 .winbtn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-size:13px;font-weight:600;background:var(--bg)}.winbtn:hover{border-color:currentColor}.winbtn small{display:block;font-weight:400;color:var(--mut);font-size:11px}.winbtn[hidden]{display:none}
 .setbox{border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
 .setbox summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
@@ -170,6 +171,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
   <label class="field"><span data-t="Nguồn học">Nguồn học</span><select id="srcsel" data-ta="Nguồn học" aria-label="Nguồn học"></select></label>
   <label class="field"><span data-t="Ngôn ngữ">Ngôn ngữ</span><select id="langsel" data-ta="Ngôn ngữ" aria-label="Ngôn ngữ"></select></label>
   <a class="winbtn" id="winapp" hidden href="https://thocoin-max.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
+<a class="winbtn" id="sharebtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">📤</span><span><span data-t="Chia sẻ ứng dụng">Chia sẻ ứng dụng</span><small data-t="Mời bạn bè cùng học">Mời bạn bè cùng học</small></span></a>
   <details class="setbox" id="setbox">
     <summary><span data-t="Cài đặt">Cài đặt</span><span aria-hidden="true">⚙</span></summary>
     <div class="set">
@@ -608,6 +610,22 @@ Promise.all([getJ('data.json',window.__DATA),getJ('extra.json',window.__EXTRA).c
 }
 </script>
 <script>(function(){try{var q=/[?&]win=1/.test(location.search);if(q)localStorage.setItem('hw_win','1');var inst=q||localStorage.getItem('hw_win')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;var b=document.getElementById('winapp');if(b&&/Windows NT/.test(navigator.userAgent)&&!/Mobile|Android/.test(navigator.userAgent)&&!inst)b.hidden=false}catch(e){}})()</script>
+<script>(function(){var U='https://thocoin-max.github.io/tai/',b=document.getElementById('sharebtn');if(!b)return;
+function tt(x){try{return typeof T==='function'?T(x):x}catch(e){return x}}
+function txt(){return tt('Học tiếng Hàn KIIP & TOPIK miễn phí mỗi ngày. Tải app tại đây:')}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function panel(){var e=encodeURIComponent(U),m=encodeURIComponent(txt()),mob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+var L=[['Facebook','#1877f2','f','https://www.facebook.com/sharer/sharer.php?u='+e]];
+if(mob)L.push(['Messenger','#a033ff','m','fb-messenger://share?link='+e]);
+L.push(['WhatsApp','#25d366','w','https://wa.me/?text='+m+'%20'+e],['Telegram','#29a9eb','t','https://t.me/share/url?url='+e+'&text='+m],['LINE','#06c755','L','https://social-plugins.line.me/lineit/share?url='+e],['X','#000','X','https://twitter.com/intent/tweet?url='+e+'&text='+m],['Email','#6b7280','@','mailto:?subject='+encodeURIComponent(tt('Học tiếng Hàn Mỗi Ngày'))+'&body='+m+'%20'+e]);
+var d=document.createElement('div');d.className='shp';d.innerHTML='<div role="dialog" aria-modal="true"><h3>'+esc(tt('Chia sẻ ứng dụng'))+'</h3><small style="color:var(--mut)">'+esc(tt('Bạn bè bấm vào liên kết là tải được app.'))+'</small><div class="u"><input readonly value="'+U+'"><button id="shc">'+esc(tt('Sao chép'))+'</button></div><div class="g">'+L.map(function(x){return '<a href="'+x[3]+'" target="_blank" rel="noopener"><i style="background:'+x[1]+'">'+x[2]+'</i>'+x[0]+'</a>'}).join('')+(navigator.share?'<button id="shm"><i style="background:#9ca3af">⋯</i>'+esc(tt('Khác'))+'</button>':'')+'</div><button class="x" id="shx">'+esc(tt('Đóng'))+'</button></div>';
+document.body.appendChild(d);function close(){d.remove()}
+d.onclick=function(ev){if(ev.target===d)close()};d.querySelector('#shx').onclick=close;
+d.querySelector('#shc').onclick=function(){var i=d.querySelector('input'),bt=this;function ok(){bt.textContent=tt('Đã sao chép!')}
+if(navigator.clipboard)navigator.clipboard.writeText(U).then(ok,function(){i.select();document.execCommand('copy');ok()});else{i.select();document.execCommand('copy');ok()}};
+var sm=d.querySelector('#shm');if(sm)sm.onclick=function(){navigator.share({title:tt('Học tiếng Hàn Mỗi Ngày'),text:txt(),url:U}).catch(function(){})}}
+b.onclick=function(ev){ev.preventDefault();var mob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+if(mob&&navigator.share){navigator.share({title:tt('Học tiếng Hàn Mỗi Ngày'),text:txt(),url:U}).catch(function(e){if(e&&e.name!=='AbortError')panel()})}else panel()}})()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl++||!navigator.serviceWorker.controller)return;if(!sessionStorage.getItem('sw_rl')){sessionStorage.setItem('sw_rl','1');location.reload()}})});</script>
 <script src="fb/config.js"></script>
 <script src="fb/auth.js"></script>
