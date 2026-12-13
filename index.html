@@ -170,7 +170,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
   <div class="brand"><div class="logo ko" aria-hidden="true">한</div><div><small>KIIP · TOPIK</small><h1 data-t="Học tiếng Hàn Mỗi Ngày">Học tiếng Hàn Mỗi Ngày</h1></div></div>
   <label class="field"><span data-t="Nguồn học">Nguồn học</span><select id="srcsel" data-ta="Nguồn học" aria-label="Nguồn học"></select></label>
   <label class="field"><span data-t="Ngôn ngữ">Ngôn ngữ</span><select id="langsel" data-ta="Ngôn ngữ" aria-label="Ngôn ngữ"></select></label>
-  <a class="winbtn" id="winapp" hidden href="https://thocoin-max.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
+  <a class="winbtn" id="winapp" hidden href="https://hoctienghanmoingay.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
 <a class="winbtn" id="sharebtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">📤</span><span><span data-t="Chia sẻ ứng dụng">Chia sẻ ứng dụng</span><small data-t="Mời bạn bè cùng học">Mời bạn bè cùng học</small></span></a>
   <details class="setbox" id="setbox">
     <summary><span data-t="Cài đặt">Cài đặt</span><span aria-hidden="true">⚙</span></summary>
@@ -610,7 +610,7 @@ Promise.all([getJ('data.json',window.__DATA),getJ('extra.json',window.__EXTRA).c
 }
 </script>
 <script>(function(){try{var q=/[?&]win=1/.test(location.search);if(q)localStorage.setItem('hw_win','1');var inst=q||localStorage.getItem('hw_win')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;var b=document.getElementById('winapp');if(b&&/Windows NT/.test(navigator.userAgent)&&!/Mobile|Android/.test(navigator.userAgent)&&!inst)b.hidden=false}catch(e){}})()</script>
-<script>(function(){var U='https://thocoin-max.github.io/tai/',b=document.getElementById('sharebtn');if(!b)return;
+<script>(function(){var U='https://hoctienghanmoingay.github.io/tai/',b=document.getElementById('sharebtn');if(!b)return;
 function tt(x){try{return typeof T==='function'?T(x):x}catch(e){return x}}
 function txt(){return tt('Học tiếng Hàn KIIP & TOPIK miễn phí mỗi ngày. Tải app tại đây:')}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
