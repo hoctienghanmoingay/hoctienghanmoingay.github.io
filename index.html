@@ -41,6 +41,7 @@ select{appearance:none;-webkit-appearance:none;min-height:44px;border-radius:12p
 .brand small{display:block;color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .field{display:flex;flex-direction:column;gap:7px}
 .field>span{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.winbtn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-size:13px;font-weight:600;background:var(--bg)}.winbtn:hover{border-color:currentColor}.winbtn small{display:block;font-weight:400;color:var(--mut);font-size:11px}.winbtn[hidden]{display:none}
 .setbox{border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
 .setbox summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
 .setbox summary::-webkit-details-marker{display:none}
@@ -168,6 +169,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
   <div class="brand"><div class="logo ko" aria-hidden="true">한</div><div><small>KIIP · TOPIK</small><h1 data-t="Học tiếng Hàn Mỗi Ngày">Học tiếng Hàn Mỗi Ngày</h1></div></div>
   <label class="field"><span data-t="Nguồn học">Nguồn học</span><select id="srcsel" data-ta="Nguồn học" aria-label="Nguồn học"></select></label>
   <label class="field"><span data-t="Ngôn ngữ">Ngôn ngữ</span><select id="langsel" data-ta="Ngôn ngữ" aria-label="Ngôn ngữ"></select></label>
+  <a class="winbtn" id="winapp" hidden href="https://thocoin-max.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
   <details class="setbox" id="setbox">
     <summary><span data-t="Cài đặt">Cài đặt</span><span aria-hidden="true">⚙</span></summary>
     <div class="set">
@@ -605,6 +607,7 @@ Promise.all([getJ('data.json',window.__DATA),getJ('extra.json',window.__EXTRA).c
 }).catch(e=>{console.error(e);$('#stage').innerHTML=`<div class="empty">${T('Không tải được dữ liệu bài học. Hãy tải lại trang.')}</div>`});
 }
 </script>
+<script>(function(){try{var q=/[?&]win=1/.test(location.search);if(q)localStorage.setItem('hw_win','1');var inst=q||localStorage.getItem('hw_win')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;var b=document.getElementById('winapp');if(b&&/Windows NT/.test(navigator.userAgent)&&!/Mobile|Android/.test(navigator.userAgent)&&!inst)b.hidden=false}catch(e){}})()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl++||!navigator.serviceWorker.controller)return;if(!sessionStorage.getItem('sw_rl')){sessionStorage.setItem('sw_rl','1');location.reload()}})});</script>
 <script src="fb/config.js"></script>
 <script src="fb/auth.js"></script>
