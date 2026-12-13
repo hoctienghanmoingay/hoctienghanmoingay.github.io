@@ -246,7 +246,7 @@ const clean=k=>k.replace(/\(.*?\)/g,'').replace(/[①②]/g,'').trim();
 /* ---------- day ---------- */
 const lbl=d=>d.t==='L'?`${d.b} · ${tn(d.n.split(' – ')[0])}`:tn(d.n);
 function buildDay(){
-  const cs=curSet();
+  const cs=curSet();QZ=null;HZ=null;
   if(cs){const g=cs.groups[day-1];lessons=[{b:cs.name,n:g.n,w:g.w||[]}];words=(g.w||[]).map(([k,v,h,hv])=>h?Object.assign(mkW(k,v),{h,hv}):mkW(k,v));HZ=g.hz||null;gram=g.gr?g.gr.map(tGR):[];conj=g.c||null;
     $('#daysel').value=day;QZ=g.qz||null;$('#info').textContent=QZ?T('{0} — {1} câu hỏi',tn(g.n),QZ.length):g.gr&&!(g.w||[]).length?T(cs.id==='ngp'?'{0} — {1} mẫu ngữ pháp':'{0} — {1} mục',tn(g.n),gram.length):T('{0} — {1} từ',tn(g.n),words.length);
     if(cs.id==='daily')$('#info').textContent+=' · 🔥 '+T('{0} ngày liên tiếp',streak());
