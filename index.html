@@ -42,6 +42,7 @@ select{appearance:none;-webkit-appearance:none;min-height:44px;border-radius:12p
 .field{display:flex;flex-direction:column;gap:7px}
 .field>span{font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
 .shp{position:fixed;inset:0;background:rgba(10,14,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:999}.shp>div{background:var(--card);color:inherit;width:100%;max-width:420px;border-radius:20px 20px 0 0;padding:18px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.2)}@media(min-width:600px){.shp{align-items:center}.shp>div{border-radius:20px}}.shp h3{margin:0 0 4px;font-size:17px}.shp .u{display:flex;gap:6px;margin:12px 0}.shp .u input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font-size:13px}.shp .u button,.shp .x{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600;cursor:pointer}.shp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}.shp .g a,.shp .g button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:4px}.shp .g i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:18px}.shp .x{width:100%}
+.dk>div{max-width:560px}.dk .bx{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--bg)}.dk .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}.dk textarea{width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;font-size:16px;resize:vertical;min-height:58px;outline:none}.dk .ko textarea{font-size:18px}.dk .ib{border:0;background:none;cursor:pointer;font-size:16px;padding:2px 6px;border-radius:8px;color:inherit}.dk .ib:hover{background:var(--bg2)}.dk .act{display:flex;gap:8px;align-items:center;justify-content:center;margin:4px 0}.dk .act .go{background:linear-gradient(135deg,#f25a4a,#d1245a);color:#fff;border:0;border-radius:12px;padding:10px 22px;font-weight:700;cursor:pointer}.dk .act .sw{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px}.dk .nt{font-size:12px;color:var(--mut);margin:2px 0 6px;min-height:16px}.dk .ls{max-height:30vh;overflow:auto;margin:6px 0}.dk .ls div{display:flex;gap:10px;align-items:baseline;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}.dk .ls b{font-size:16px;white-space:nowrap}.dk .ls span{color:var(--mut);font-size:14px;flex:1}.dk .lk2{display:flex;gap:14px;justify-content:center;font-size:13px;margin:6px 0 12px}.dk .lk2 a{color:var(--red)}
 .winbtn{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;font-size:13px;font-weight:600;background:var(--bg)}.winbtn:hover{border-color:currentColor}.winbtn small{display:block;font-weight:400;color:var(--mut);font-size:11px}.winbtn[hidden]{display:none}
 .setbox{border-top:1px solid var(--line);padding-top:18px;margin-top:auto}
 .setbox summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
@@ -174,6 +175,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
   <label class="field"><span data-t="Ngôn ngữ">Ngôn ngữ</span><select id="langsel" data-ta="Ngôn ngữ" aria-label="Ngôn ngữ"></select></label>
   <a class="winbtn" id="winapp" hidden href="https://hoctienghanmoingay.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
 <a class="winbtn" id="sharebtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">📤</span><span><span data-t="Chia sẻ ứng dụng">Chia sẻ ứng dụng</span><small data-t="Mời bạn bè cùng học">Mời bạn bè cùng học</small></span></a>
+  <a class="winbtn" id="dictbtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">🔎</span><span><span data-t="Từ điển & dịch">Từ điển & dịch</span><small data-t="Tra từ, dịch câu tiếng Hàn">Tra từ, dịch câu tiếng Hàn</small></span></a>
   <details class="setbox" id="setbox">
     <summary><span data-t="Cài đặt">Cài đặt</span><span aria-hidden="true">⚙</span></summary>
     <div class="set">
@@ -609,6 +611,50 @@ Promise.all([getJ('data.json',window.__DATA),getJ('extra.json',window.__EXTRA).c
   EXTRA.forEach(s=>s.groups.forEach(g=>g.w.forEach(([k,v])=>{ALL[k+'|'+v]={k,v}})));
   fillSrc();setSrc(SRC);
 }).catch(e=>{console.error(e);$('#stage').innerHTML=`<div class="empty">${T('Không tải được dữ liệu bài học. Hãy tải lại trang.')}</div>`});
+
+/* ---------- từ điển & dịch ---------- */
+(function(){const btn=$('#dictbtn');if(!btn)return;const HG=/[ᄀ-ᇿ㄰-㆏가-힣]/;let IDX=null;
+const MM={zh:'zh-CN',tl:'tl'};const PP={vi:'vi',zh:'zh-CN',en:'en',th:'th',ja:'ja',id:'id',ru:'ru'};
+function idx(){if(IDX)return IDX;const seen=new Set();IDX=[];Object.values(ALL).forEach(({k,v})=>{const c=clean(k);const m=tw(k,v);const key=c+'|'+m;if(!c||seen.has(key))return;seen.add(key);IDX.push({k:c,m,ml:m.toLowerCase()})});return IDX}
+function look(q){q=q.trim();if(!q||q.length>30)return[];const I=idx(),ko=HG.test(q),ql=q.toLowerCase(),sc=[];
+  for(const e of I){let r=0;if(ko){if(e.k===q)r=5;else if(e.k.startsWith(q))r=3;else if(q.length>1&&e.k.includes(q))r=1}
+    else{const parts=e.ml.split(/[,;/()]+/).map(x=>x.trim());if(e.ml===ql)r=5;else if(parts.includes(ql))r=4;else if(parts.some(x=>x.startsWith(ql)))r=2;else if(ql.length>2&&e.ml.includes(ql))r=1}
+    if(r)sc.push([r,e])}
+  return sc.sort((a,b)=>b[0]-a[0]||a[1].k.length-b[1].k.length).slice(0,10).map(x=>x[1])}
+async function online(text,from,to){const c=new AbortController();const tm=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+from+'|'+to,{signal:c.signal});const j=await r.json();
+    if(j&&+j.responseStatus===200&&j.responseData&&j.responseData.translatedText&&!/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(j.responseData.translatedText)){const d=document.createElement('textarea');d.innerHTML=j.responseData.translatedText;return d.value}
+    throw 0}finally{clearTimeout(tm)}}
+function open(){const L=LI(),code=MM[LANG]||LANG,d=document.createElement('div');d.className='shp dk';
+  d.innerHTML=`<div role="dialog" aria-modal="true"><h3>${esc(T('Từ điển & dịch'))}</h3>
+   <div class="bx nat"><div class="hd"><span>${esc(L[1])}</span><span><button class="ib" data-s="n" title="${esc(T('Nghe'))}">🔊</button><button class="ib" data-c="n" title="${esc(T('Xóa'))}">✕</button></span></div><textarea id="dk_n" maxlength="500" placeholder="${esc(T('Nhập từ hoặc câu…'))}"></textarea></div>
+   <div class="act"><button class="go" data-d="n2k">↓ ${esc(T('Dịch'))}</button><button class="sw" title="⇅" aria-label="⇅">⇅</button><button class="go" data-d="k2n">↑ ${esc(T('Dịch'))}</button></div>
+   <div class="bx ko"><div class="hd"><span>한국어</span><span><button class="ib" data-s="k" title="${esc(T('Nghe'))}">🔊</button><button class="ib" data-c="k" title="${esc(T('Xóa'))}">✕</button></span></div><textarea id="dk_k" class="ko" maxlength="500" placeholder="한국어를 입력하세요…" lang="ko"></textarea></div>
+   <div class="nt" id="dk_m"></div><div class="ls" id="dk_l"></div>
+   <div class="lk2" id="dk_x"></div>
+   <button class="x">${esc(T('Đóng'))}</button></div>`;
+  document.body.appendChild(d);const n=d.querySelector('#dk_n'),k=d.querySelector('#dk_k'),m=d.querySelector('#dk_m'),ls=d.querySelector('#dk_l'),lx=d.querySelector('#dk_x');let last='n';
+  const close=()=>{d.remove();removeEventListener('keydown',esck)};const esck=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esck);
+  d.onclick=e=>{if(e.target===d)close()};d.querySelector('.x').onclick=close;
+  function links(){const src=last==='k'?k.value:n.value,f=last==='k'?'ko':(LANG==='zh'?'zh-CN':LANG),t=last==='k'?(LANG==='zh'?'zh-CN':LANG):'ko';if(!src.trim()){lx.innerHTML='';return}
+    let h=`<a target="_blank" rel="noopener" href="https://translate.google.com/?sl=${f}&tl=${t}&text=${encodeURIComponent(src)}&op=translate">Google Translate ↗</a>`;
+    if(PP[LANG])h+=`<a target="_blank" rel="noopener" href="https://papago.naver.com/?sk=${last==='k'?'ko':PP[LANG]}&tk=${last==='k'?PP[LANG]:'ko'}&st=${encodeURIComponent(src)}">Papago ↗</a>`;lx.innerHTML=h}
+  function showLook(q){const r=look(q);ls.innerHTML=r.length?`<div style="cursor:default;border:0;font-size:12px;font-weight:700;color:var(--mut)">${esc(T('Từ có trong bài học'))}</div>`+r.map((e,i)=>`<div data-i="${i}"><b lang="ko">${esc(e.k)}</b><span>${esc(e.m)}</span><button class="ib" data-say="${i}">🔊</button></div>`).join(''):'';
+    ls.onclick=ev=>{const sb=ev.target.closest('[data-say]');if(sb){say(r[+sb.dataset.say].k);return}const row=ev.target.closest('[data-i]');if(row){const e=r[+row.dataset.i];k.value=e.k;n.value=e.m;say(e.k)}}}
+  let tmr;function onIn(w){last=w;clearTimeout(tmr);tmr=setTimeout(()=>{showLook((w==='k'?k:n).value);links()},200);m.textContent=''}
+  n.oninput=()=>onIn('n');k.oninput=()=>onIn('k');
+  async function go(dir){const from=dir==='k2n'?k:n,to=dir==='k2n'?n:k,text=from.value.trim();last=dir==='k2n'?'k':'n';links();showLook(text);if(!text){from.focus();return}
+    const hit=look(text).find(e=>dir==='k2n'?e.k===text:e.ml===text.toLowerCase());
+    m.textContent=T('Đang dịch…');
+    try{const r=await online(text,dir==='k2n'?'ko':code,dir==='k2n'?code:'ko');to.value=r;m.textContent=T('Bản dịch tự động, có thể chưa chính xác.')}
+    catch(e){if(hit){to.value=dir==='k2n'?hit.m:hit.k;m.textContent=''}else{to.value='';m.textContent=T('Không dịch được. Hãy kiểm tra mạng hoặc thử Google Dịch.')}}}
+  d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(b.dataset.d));
+  d.querySelector('.sw').onclick=()=>{const a=n.value;n.value=k.value;k.value=a};
+  d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const v=(b.dataset.s==='k'?k:n).value.trim();if(v)b.dataset.s==='k'?say(v):say(v,null,1)});
+  d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const t=b.dataset.c==='k'?k:n;t.value='';ls.innerHTML='';lx.innerHTML='';m.textContent='';t.focus()});
+  [n,k].forEach(t=>t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go(t===k?'k2n':'n2k')}});
+  setTimeout(()=>n.focus(),50)}
+btn.onclick=e=>{e.preventDefault();open()}})();
 }
 </script>
 <script>(function(){try{var q=/[?&]win=1/.test(location.search);if(q)localStorage.setItem('hw_win','1');var inst=q||localStorage.getItem('hw_win')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches;var b=document.getElementById('winapp');if(b&&/Windows NT/.test(navigator.userAgent)&&!/Mobile|Android/.test(navigator.userAgent)&&!inst)b.hidden=false}catch(e){}})()</script>
