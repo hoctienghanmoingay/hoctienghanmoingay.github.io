@@ -166,6 +166,7 @@ textarea#ttext{width:100%;min-height:160px;font-size:18px;line-height:1.65;borde
 (function(){try{var c=navigator.connection||{},m=navigator.deviceMemory||4;if(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')||m<3||!window.FontFace)return;
 var go=function(){new FontFace('Pretendard','url(fonts/PretendardVariable.woff2) format("woff2")',{weight:'45 920',display:'swap'}).load().then(function(f){document.fonts.add(f)}).catch(function(){})};
 addEventListener('load',function(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(go,{timeout:3000}):go()},1500)})}catch(e){}})();</script>
+<script src="fb/config.js"></script>
 </head>
 <body>
 <div class="app">
@@ -244,7 +245,7 @@ const pickVoice=()=>{if(!hasTTS){$('#vwarn').innerHTML='<div class="warn">'+T('T
   $('#vwarn').innerHTML=(vs.length&&!voice?'<div class="warn">'+esc(T('Máy chưa có giọng đọc tiếng Hàn. Trên Windows: Cài đặt → Thời gian và ngôn ngữ → Ngôn ngữ → Thêm tiếng Hàn (chọn cả "Giọng nói"/Speech), rồi mở lại trình duyệt. Dùng Microsoft Edge hoặc Chrome sẽ có giọng tự nhiên hơn.'))+'</div>':'')+(vs.length&&!viVoice?'<div class="warn">'+esc(T('Máy chưa có giọng đọc tiếng Việt nên phần đọc nghĩa có thể không phát ra tiếng. Cài thêm tiếng Việt (kèm Giọng nói) trong Cài đặt ngôn ngữ của Windows, hoặc dùng Microsoft Edge (có sẵn giọng tiếng Việt trực tuyến).'))+'</div>':'')};
 const hasTTS='speechSynthesis' in window;
 if(hasTTS){speechSynthesis.onvoiceschanged=pickVoice}
-const say=(t,cb,vi)=>{if(!hasTTS||(vi&&!viVoice&&LANG!=='vi')){cb&&setTimeout(cb,300);return}speechSynthesis.cancel();t=String(t).replace(/\s*[↔≈→]\s*/g,', ').replace(/[\[\]]/g,'').replace(/\s+\/\s+/g,', ');const u=new SpeechSynthesisUtterance(t);u.lang=vi?LI()[2]:'ko-KR';const vv=vi?viVoice:voice;if(vv)u.voice=vv;u.rate=vi?Math.max(0.9,+$('#rate').value):+$('#rate').value;u.onend=()=>cb&&cb();u.onerror=()=>cb&&cb();speechSynthesis.speak(u)};
+const say=(t,cb,vi)=>{if(!hasTTS||(window.FB_CONFIG&&!window.__authed)||(vi&&!viVoice&&LANG!=='vi')){cb&&setTimeout(cb,300);return}speechSynthesis.cancel();t=String(t).replace(/\s*[↔≈→]\s*/g,', ').replace(/[\[\]]/g,'').replace(/\s+\/\s+/g,', ');const u=new SpeechSynthesisUtterance(t);u.lang=vi?LI()[2]:'ko-KR';const vv=vi?viVoice:voice;if(vv)u.voice=vv;u.rate=vi?Math.max(0.9,+$('#rate').value):+$('#rate').value;u.onend=()=>cb&&cb();u.onerror=()=>cb&&cb();speechSynthesis.speak(u)};
 const clean=k=>k.replace(/\(.*?\)/g,'').replace(/[①②]/g,'').trim();
 
 /* ---------- day ---------- */
@@ -675,7 +676,6 @@ var sm=d.querySelector('#shm');if(sm)sm.onclick=function(){navigator.share({titl
 b.onclick=function(ev){ev.preventDefault();var mob=/Android|iPhone|iPad/i.test(navigator.userAgent);
 if(mob&&navigator.share){navigator.share({title:tt('Học tiếng Hàn Mỗi Ngày'),text:txt(),url:U}).catch(function(e){if(e&&e.name!=='AbortError')panel()})}else panel()}})()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl++||!navigator.serviceWorker.controller)return;if(!sessionStorage.getItem('sw_rl')){sessionStorage.setItem('sw_rl','1');location.reload()}})});</script>
-<script src="fb/config.js"></script>
 <script src="fb/auth.js"></script>
 </body>
 </html>
