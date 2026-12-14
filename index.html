@@ -210,7 +210,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem('kiip_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kiip_'+k,JSON.stringify(v))}catch(e){}window.__onStore&&window.__onStore()}};
+const store={get(k,d){try{const v=localStorage.getItem('kiip_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kiip_'+k,JSON.stringify(v));const m=JSON.parse(localStorage.getItem('kiip__mt')||'{}');m[k]=Date.now();localStorage.setItem('kiip__mt',JSON.stringify(m))}catch(e){}window.__onStore&&window.__onStore(k)}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- i18n ---------- */
 const LANGS=[['vi','Tiếng Việt','vi-VN',/^vi/i],['zh','中文','zh-CN',/^(zh|cmn)/i],['en','English','en-US',/^en/i],['th','ไทย','th-TH',/^th/i],['uz',"O'zbekcha",'uz-UZ',/^uz/i],['tl','Filipino','fil-PH',/^(fil|tl)/i],['ja','日本語','ja-JP',/^ja/i],['ne','नेपाली','ne-NP',/^ne/i],['id','Bahasa Indonesia','id-ID',/^(id|in)\b/i],['ru','Русский','ru-RU',/^ru/i],['mn','Монгол','mn-MN',/^mn/i]];
