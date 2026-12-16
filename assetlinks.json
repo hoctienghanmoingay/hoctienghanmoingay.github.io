@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.hoctienghanmoingay.app",
-        "sha256_cert_fingerprints": ["9E:21:94:26:5F:00:7C:4D:C5:11:C8:99:6E:6D:D1:65:97:FA:69:D2:A3:F1:62:1B:1D:55:90:9F:5E:64:AC:BB"]
-      }
-    }]
