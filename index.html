@@ -163,6 +163,7 @@ textarea#ttext{width:100%;min-height:160px;font-size:18px;line-height:1.65;borde
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .qrcam{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:60vh}.qrcam video{width:100%;height:100%;object-fit:cover;display:block}.qrframe{position:absolute;inset:0;margin:auto;width:58%;aspect-ratio:1;border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}.qrtip{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 3px #000}.qrx{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px}
+.vs>[role=dialog]{max-height:92vh;max-height:92dvh;overflow:auto}.vs h4{margin:8px 0}.vs h5{margin:12px 0 4px}.vs label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:14px}.vs .vs-f{flex-wrap:wrap;align-items:center}.vs input[type=date],.vs-q{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit}.vs-q{width:100%;box-sizing:border-box;margin:6px 0}.vs-l{display:grid;gap:6px;max-height:42vh;overflow:auto}.vs-l button{display:flex;gap:10px;text-align:left;align-items:center}.vs-l b{min-width:42px}.vs-l small{display:block;color:var(--mut)}.vs-t{display:flex;gap:6px;margin:10px 0}.vs-t button{flex:1}.vs-t [aria-pressed=true]{background:#e5484d;color:#fff}.vs-n{font-size:12px;color:var(--mut);margin:8px 0}.vs .bad{color:#e5484d}.vs-s{font-size:13px;margin:4px 0}
 </style>
 <script>/* tải font đẹp sau khi app đã hiện; máy yếu / mạng chậm / tiết kiệm dữ liệu thì dùng font hệ thống */
 (function(){try{var c=navigator.connection||{},m=navigator.deviceMemory||4;if(c.saveData||/(^|-)2g|3g/.test(c.effectiveType||'')||m<3||!window.FontFace)return;
@@ -180,6 +181,7 @@ addEventListener('load',function(){setTimeout(function(){window.requestIdleCallb
   <a class="winbtn" id="winapp" hidden href="https://hoctienghanmoingay.github.io/Hoc_Tieng_Han_Moi_Ngay_Setup.exe" download><span aria-hidden="true" style="font-size:20px">💻</span><span><span data-t="Tải bản cho Windows">Tải bản cho Windows</span><small data-t="Mở nhanh từ màn hình máy tính">Mở nhanh từ màn hình máy tính</small></span></a>
 <a class="winbtn" id="sharebtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">📤</span><span><span data-t="Chia sẻ ứng dụng">Chia sẻ ứng dụng</span><small data-t="Mời bạn bè cùng học">Mời bạn bè cùng học</small></span></a>
   <a class="winbtn" id="dictbtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">🔎</span><span><span data-t="Từ điển & dịch">Từ điển & dịch</span><small data-t="Tra từ, dịch câu tiếng Hàn">Tra từ, dịch câu tiếng Hàn</small></span></a>
+  <a class="winbtn" id="visabtn" href="#" role="button"><span aria-hidden="true" style="font-size:20px">🛂</span><span><span>VISA KOREA</span><small data-t="Tra mã visa, gia hạn, chuyển đổi">Tra mã visa, gia hạn, chuyển đổi</small></span></a>
   <details class="setbox" id="setbox">
     <summary><span data-t="Cài đặt">Cài đặt</span><span aria-hidden="true">⚙</span></summary>
     <div class="set">
@@ -660,6 +662,49 @@ function open(){const L=LI(),code=MM[LANG]||LANG,d=document.createElement('div')
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const t=b.dataset.c==='k'?k:n;t.value='';ls.innerHTML='';lx.innerHTML='';m.textContent='';t.focus()});
   [n,k].forEach(t=>t.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go(t===k?'k2n':'n2k')}});
   setTimeout(()=>n.focus(),50)}
+btn.onclick=e=>{e.preventDefault();open()}})();
+
+/* ---------- VISA KOREA ---------- */
+(function(){const btn=$('#visabtn');if(!btn)return;
+const SUB=/*VSUB*/[]/*END*/;
+const CODES=('A-1|외교|Ngoại giao|Diplomacy;A-2|공무|Công vụ|Government official;A-3|협정|Hiệp định|Agreement;B-1|사증면제|Miễn thị thực|Visa exemption;B-2|관광·통과|Du lịch, quá cảnh|Tourist/transit;C-1|일시취재|Đưa tin tạm thời|Temporary news;C-3|단기방문|Thăm ngắn hạn|Short-term visit;C-4|단기취업|Lao động ngắn hạn|Short-term employment;'+
+'D-1|문화예술|Văn hóa nghệ thuật|Culture and arts;D-2|유학|Du học|Study abroad;D-3|기술연수|Tu nghiệp kỹ thuật|Industrial training;D-4|일반연수|Tu nghiệp chung (học tiếng)|General training;D-5|취재|Phóng viên|Journalism;D-6|종교|Tôn giáo|Religion;D-7|주재|Phái cử nội bộ|Intra-company transfer;D-8|기업투자|Đầu tư doanh nghiệp|Corporate investment;D-9|무역경영|Kinh doanh thương mại|Trade management;D-10|구직|Tìm việc|Job seeking;'+
+'E-1|교수|Giáo sư|Professor;E-2|회화지도|Dạy hội thoại ngoại ngữ|Language instructor;E-3|연구|Nghiên cứu|Research;E-4|기술지도|Hướng dẫn kỹ thuật|Technology instructor;E-5|전문직업|Nghề chuyên môn|Professional;E-6|예술흥행|Nghệ thuật, biểu diễn|Arts and entertainment;E-7|특정활동|Hoạt động đặc định (chuyên môn)|Specially designated activities;E-8|계절근로|Lao động thời vụ|Seasonal work;E-9|비전문취업|Lao động phổ thông (EPS)|Non-professional employment;E-10|선원취업|Thuyền viên|Crew employment;'+
+'F-1|방문동거|Thăm thân, sống cùng|Family visit;F-2|거주|Cư trú|Residence;F-3|동반|Gia đình đi kèm|Dependent family;F-4|재외동포|Kiều bào|Overseas Korean;F-5|영주|Thường trú (vĩnh trú)|Permanent residence;F-6|결혼이민|Kết hôn di trú|Marriage migrant;G-1|기타|Loại khác|Miscellaneous;H-1|관광취업|Du lịch kết hợp làm việc|Working holiday;H-2|방문취업|Thăm thân làm việc|Work and visit').split(';').map(x=>{const[c,ko,vi,en]=x.split('|');return{c,ko,vi,en}});
+const vi=()=>LANG==='vi',L=(a,b)=>vi()?a:b;
+const me=(()=>{try{return JSON.parse(localStorage.getItem('visa_me'))||{}}catch(e){return{}}})();me.ck=me.ck||{};
+const save=()=>{try{localStorage.setItem('visa_me',JSON.stringify(me))}catch(e){}};
+const won=n=>n.toLocaleString('en-US')+' ₩';
+const PR={g:['Cấp mới','New'],e:['Gia hạn','Extension'],c:['Chuyển đổi','Change']};
+function fee(c,p){if(p==='g')return c==='F-6'?40000:80000;if(p==='e')return c==='F-6'?30000:60000;return c==='F-5'?200000:100000}
+function info(c,p){
+ if(c==='F-5'&&p==='e')return{na:L('Không áp dụng: thường trú không giới hạn thời gian lưu trú. Thẻ thường trú (영주증) phải cấp lại định kỳ.','Not applicable: permanent residence has no period limit. The residence card must be renewed periodically.')};
+ const when={g:L('Cấp tư cách trong nước (ví dụ sinh tại Hàn): xin trong thời hạn luật định. Xin visa nhập cảnh: nộp tại cơ quan lãnh sự Hàn Quốc hoặc qua visa.go.kr.','Granting status in Korea (e.g. born in Korea) has a legal deadline. Entry visas are applied for at a Korean mission or visa.go.kr.'),
+  e:L('Phải xin TRƯỚC khi hết hạn lưu trú.','Apply BEFORE your period of stay expires.'),
+  c:L('Phải được cho phép TRƯỚC khi bắt đầu hoạt động thuộc tư cách mới.','Get permission BEFORE starting the new activity.')}[p];
+ const steps=[L('Kiểm tra điều kiện của mã '+c+' tại HiKorea hoặc gọi 1345','Check '+c+' requirements on HiKorea or call 1345'),L('Chuẩn bị hồ sơ','Prepare documents'),L('Đặt lịch hẹn trên HiKorea (hoặc nộp online nếu được)','Book a visit on HiKorea (or apply online if available)'),L('Nộp hồ sơ và lệ phí tại cơ quan quản lý nơi cư trú','Submit documents and fee at your district immigration office'),L('Theo dõi kết quả, bổ sung nếu được yêu cầu','Track the result and add documents if asked')];
+ const docs=[L('Đơn đăng ký tổng hợp (통합신청서)','Application form (통합신청서)'),L('Hộ chiếu còn hạn','Valid passport'),L('Thẻ người nước ngoài (nếu đã có)','Alien registration card (if any)'),L('Giấy chứng minh nơi cư trú','Proof of residence'),L('Lệ phí','Fee'),L('Giấy tờ riêng của '+c+' (xem 시행규칙 별표 5의2 / HiKorea)','Documents specific to '+c+' (see HiKorea)')];
+ return{when,steps,docs,fee:fee(c,p)}}
+function open(){const d=document.createElement('div');d.className='shp dk vs';
+ d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="VISA KOREA"><h3>🛂 VISA KOREA</h3><div id="vs_b"></div><div class="lk2"><a target="_blank" rel="noopener" href="https://www.hikorea.go.kr">HiKorea ↗</a><a target="_blank" rel="noopener" href="https://www.visa.go.kr">Visa Portal ↗</a><a target="_blank" rel="noopener" href="https://www.immigration.go.kr">Immigration ↗</a><a target="_blank" rel="noopener" href="https://www.law.go.kr">law.go.kr ↗</a><a href="tel:1345">☎ 1345</a></div><div class="vs-n">${esc(L('Thông tin tham khảo, không phải quyết định cấp phép hay tư vấn pháp lý. Lệ phí theo 출입국관리법 시행규칙 (법무부령 1172, 23/10/2026). Danh mục mã theo 시행령 (bản 29/10/2024). Kiểm tra lại trước khi nộp.','Reference only, not a permit decision or legal advice. Fees: Enforcement Rules of the Immigration Act (No.1172, 2026-10-23). Code list: Enforcement Decree (2024-10-29). Verify before applying.'))}</div><button class="x">${esc(T('Đóng'))}</button></div>`;
+ document.body.appendChild(d);const b=d.querySelector('#vs_b');
+ const close=()=>{d.remove();removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);d.onclick=e=>{if(e.target===d)close()};d.querySelector('.x').onclick=close;
+ function dday(){if(!me.exp)return'';const e=new Date(me.exp+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);const n=Math.round((e-t)/864e5);
+  return n<0?`<b class="bad">${esc(L('Đã quá hạn '+-n+' ngày – liên hệ 1345 ngay','Expired '+-n+' days ago – call 1345 now'))}</b>`:`<b class="${n<=30?'bad':''}">D-${n}</b>`}
+ function home(){b.innerHTML=`<label class="vs-f">${esc(L('Ngày hết hạn visa của bạn','Your stay expiry date'))} <input type="date" id="vs_e" value="${esc(me.exp||'')}"> <span id="vs_d">${dday()}</span></label><input id="vs_q" class="vs-q" placeholder="${esc(L('Tìm mã hoặc tên: E-7, du học…','Search code or name: E-7, study…'))}"><div class="vs-l" id="vs_l"></div>`;
+  b.querySelector('#vs_e').onchange=e=>{me.exp=e.target.value;save();b.querySelector('#vs_d').innerHTML=dday()};
+  const q=b.querySelector('#vs_q'),l=b.querySelector('#vs_l');const list=()=>{const s=q.value.trim().toLowerCase().replace(/\s/g,'');l.innerHTML=CODES.filter(x=>!s||[x.c,x.c.replace('-',''),x.ko,x.vi,x.en].join(' ').toLowerCase().replace(/ /g,'').includes(s)).map(x=>`<button data-c="${x.c}"><b>${x.c}</b><span>${esc(L(x.vi,x.en))}<small lang="ko">${x.ko}</small></span></button>`).join('')||`<div class="vs-n">${esc(L('Không tìm thấy mã này.','No such code.'))}</div>`};
+  q.oninput=list;list();l.onclick=e=>{const t=e.target.closest('[data-c]');if(t)detail(t.dataset.c,'e')}}
+ function detail(c,p){const x=CODES.find(y=>y.c===c),i=info(c,p),key=c+p,ck=me.ck[key]=me.ck[key]||{};
+  const box=(id,t)=>`<label><input type="checkbox" data-k="${id}" ${ck[id]?'checked':''}> <span>${esc(t)}</span></label>`;
+  const sub=SUB.filter(s=>s[0].replace(/-/g,'').startsWith(c.replace('-',''))&&!(c.slice(2)==='1'&&s[0].replace(/-/g,'').startsWith(c[0]+'10')));
+  b.innerHTML=`<button class="vs-back">‹ ${esc(L('Danh mục','All codes'))}</button><h4>${c} · ${esc(L(x.vi,x.en))} <small lang="ko">${x.ko}</small></h4>${sub.length?`<details><summary>${esc(L('Mã chi tiết','Sub-codes'))} (${sub.length})</summary>${sub.map(s=>`<div class="vs-s"><b>${esc(s[0])}</b> <span lang="ko">${esc(s[1])}</span></div>`).join('')}</details>`:''}
+  <div class="vs-t">${Object.entries(PR).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===p}">${esc(L(v[0],v[1]))}</button>`).join('')}</div>`+(i.na?`<p>${esc(i.na)}</p>`:
+  `<p><b>${esc(i.when)}</b></p><p>${esc(L('Lệ phí','Fee'))}: <b>${won(i.fee)}</b></p><p class="vs-n">${esc(L('⚠ CHƯA XÁC MINH: mã này có được làm thủ tục trên hay không, và điều kiện riêng (TOPIK, KIIP, thu nhập, bảo lãnh…). Hỏi 1345 / HiKorea.','⚠ NOT VERIFIED: whether this code allows this procedure, and its specific requirements (TOPIK, KIIP, income, sponsor…). Ask 1345 / HiKorea.'))}</p>
+  <h5>${esc(L('Các bước','Steps'))}</h5>${i.steps.map((t,n)=>box('s'+n,t)).join('')}<h5>${esc(L('Hồ sơ thường gặp','Common documents'))}</h5>${i.docs.map((t,n)=>box('d'+n,t)).join('')}`);
+  b.querySelector('.vs-back').onclick=home;b.querySelectorAll('[data-p]').forEach(t=>t.onclick=()=>detail(c,t.dataset.p));
+  b.querySelectorAll('[data-k]').forEach(t=>t.onchange=()=>{ck[t.dataset.k]=t.checked;save()});d.firstElementChild.scrollTop=0}
+ home()}
 btn.onclick=e=>{e.preventDefault();open()}})();
 }
 </script>
