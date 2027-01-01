@@ -242,7 +242,7 @@ let lessons=[],EXTRA=[],SRC=store.get('src','plan'),conj=null;
 const curSet=()=>SRC==='plan'?null:EXTRA.find(s=>s.id===SRC);
 const N=()=>SRC==='plan'?90:curSet().groups.length;
 const doneKey=()=>SRC==='plan'?'done':'done_'+SRC;
-const MODES=[['card','Thẻ từ'],['listen','Nghe chọn nghĩa'],['dict','Nghe chép chính tả'],['read','Đọc theo'],['gram','Ngữ pháp'],['text','Đọc văn bản']];
+const MODES=[['card','Thẻ từ'],['listen','Nghe chọn nghĩa'],['dict','Nghe chọn từ'],['read','Đọc theo'],['gram','Ngữ pháp'],['text','Đọc văn bản']];
 
 /* ---------- speech ---------- */
 let voice=null,viVoice=null;
@@ -437,22 +437,22 @@ function drawListen(){
   st.next=()=>{if(s.ans!=null)nxt()};
   function nxt(){s.i++;s.ans=null;s.opts=null;s.played=0;drawListen()}
 }
-function dict(){st.q=newQueue();st.i=0;st.score=0;st.res=null;drawDict()}
+function dict(){st.q=newQueue();st.i=0;st.score=0;st.ans=null;st.opts=null;st.played=0;drawDict()}
 const norm=t=>clean(t).replace(/\s+/g,'').replace(/[.?!,↔≈]/g,'');
 function drawDict(){
   const s=st,w=s.q[s.i];
-  if(!w){$('#stage').innerHTML=`<div class="empty"><p class="big" style="font-size:40px">${s.score} / ${s.q.length}</p><p>${T('từ chép đúng')}</p><div class="row"><button class="pri" id="restart">${T('Làm lượt mới')}</button></div></div>`;$('#restart').onclick=dict;return}
+  if(!w){$('#stage').innerHTML=`<div class="empty"><p class="big" style="font-size:40px">${s.score} / ${s.q.length}</p><p>${T('câu nghe đúng')}</p><div class="row"><button class="pri" id="restart">${T('Làm lượt mới')}</button></div></div>`;$('#restart').onclick=dict;return}
+  if(!s.opts){const seen=new Set([norm(w.k)]);const others=shuffle(words).filter(x=>x.v!==w.v&&!seen.has(norm(x.k))&&seen.add(norm(x.k))).slice(0,3);s.opts=shuffle([w,...others])}
   $('#stage').innerHTML=`<div class="bar"><b style="width:${s.i/s.q.length*100}%"></b></div><div class="hint">${T('Từ {0} / {1} · Đúng {2}',s.i+1,s.q.length,s.score)}</div>
-  <div class="big ko">🔊</div><div class="mean">${s.res==null?T('Gợi ý nghĩa: ')+esc(w.v):(s.res?T('✓ Đúng: '):T('✗ Đáp án: '))+'<span class="ko">'+esc(w.k)+'</span>'}</div>
-  <input class="ans ko" id="ans" autocomplete="off" lang="ko" placeholder="${T('Gõ tiếng Hàn')}" ${s.res!=null?'disabled':''} value="${esc(s.typed||'')}">
-  <div class="row"><button id="play">${T('🔊 Nghe lại')}</button>${s.res==null?`<button class="pri" id="chk">${T('Kiểm tra')}</button>`:`<button class="pri" id="nx">${T('Từ tiếp →')}</button>`}</div>
-  <p class="hint">${T('Cần bật bàn phím tiếng Hàn trên máy (Windows: Win + Space để đổi).')}</p>`;
+  <div class="big ko">🔊</div><div class="mean">${T('Gợi ý nghĩa: ')+esc(w.v)}</div><div class="hint">${T('Nghe rồi chọn từ đúng')}</div>
+  <div class="opts">${s.opts.map((o,i)=>`<button data-i="${i}" class="ko ${s.ans==null?'':o===w?'y':i===s.ans?'n':''}">${i+1}. ${esc(o.k)}</button>`).join('')}</div>
+  <div class="row"><button id="play">${T('🔊 Nghe lại')}</button>${s.ans!=null?`<button class="pri" id="nx">${T('Từ tiếp →')}</button>`:''}</div>`;
   $('#play').onclick=()=>say(clean(w.k));
-  if(s.res==null){const a=$('#ans');a.focus();a.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();chk()}};$('#chk').onclick=chk;if(!s.played){s.played=1;setTimeout(()=>say(clean(w.k)),250)}}
-  else $('#nx').onclick=nxt;
-  st.next=()=>{if(s.res!=null)nxt()};st.check=()=>{if(s.res==null)chk()};
-  function chk(){s.typed=$('#ans').value;s.res=norm(s.typed)===norm(w.k);if(s.res)s.score++;drawDict()}
-  function nxt(){s.i++;s.res=null;s.typed='';s.played=0;drawDict()}
+  $('#stage').querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(s.ans!=null)return;s.ans=+b.dataset.i;if(s.opts[s.ans]===w)s.score++;drawDict()});
+  if(s.ans!=null)$('#nx').onclick=nxt;
+  if(s.ans==null&&!s.played){s.played=1;setTimeout(()=>say(clean(w.k)),250)}
+  st.next=()=>{if(s.ans!=null)nxt()};st.check=()=>{};
+  function nxt(){s.i++;s.ans=null;s.opts=null;s.played=0;drawDict()}
 }
 function read(){
   const items=[...words.map(w=>({k:clean(w.k),v:w.v})),...gram.map(g=>g.p?{k:g.x[0][0],v:g.x[0][1],s:g.p}:{k:g[2],v:g[3],s:g[0]})];
@@ -604,7 +604,7 @@ document.addEventListener('keydown',e=>{
   else if(e.code==='Space'&&!typing){e.preventDefault();const w=st.q&&st.q[st.i];if(w)say(clean(w.k))}
   else if(e.key==='Enter'&&!typing){if(mode==='card'&&st.q&&st.q[st.i]&&!st.flip){st.flip=true;drawCard()}else st.next&&st.next()}
   else if(e.key==='ArrowRight'&&!typing){if(mode==='card'&&st.flip)$('#ok')?.click();else st.next&&st.next()}
-  else if(!typing&&mode==='listen'&&/^[1-4]$/.test(e.key)){$('#stage').querySelectorAll('.opts button')[+e.key-1]?.click()}
+  else if(!typing&&(mode==='listen'||mode==='dict')&&/^[1-4]$/.test(e.key)){$('#stage').querySelectorAll('.opts button')[+e.key-1]?.click()}
 });
 
 if(matchMedia('(min-width:900px)').matches)$('#setbox').open=true;
